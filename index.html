@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>¿Quieres ser mi San Valentín?</title>
+
+  <style>
+
+    body {
+
+      height: 100vh;
+
+      margin: 0;
+
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: center;
+
+      align-items: center;
+
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+
+      font-family: system-ui, Arial, sans-serif;
+
+      text-align: center;
+
+    }
+
+    h1 {
+
+      color: #fff;
+
+      margin-bottom: 30px;
+
+      text-shadow: 0 2px 6px rgba(0,0,0,.25);
+
+    }
+
+    .buttons {
+
+      position: relative;
+
+      width: 100%;
+
+      height: 200px;
+
+    }
+
+    button {
+
+      border: none;
+
+      border-radius: 999px;
+
+      padding: 16px 28px;
+
+      font-size: 20px;
+
+      cursor: pointer;
+
+      transition: transform .3s ease, left .3s ease, top .3s ease;
+
+      position: absolute;
+
+    }
+
+    #yes {
+
+      background: #22c55e;
+
+      color: #fff;
+
+      left: 50%;
+
+      top: 60%;
+
+      transform: translate(-50%, -50%) scale(1);
+
+    }
+
+    #no {
+
+      background: #ef4444;
+
+      color: #fff;
+
+      left: 50%;
+
+      top: 30%;
+
+      transform: translate(-50%, -50%) scale(1);
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <h1>¿Quieres ser mi San Valentín? 💘</h1>
+
+  <div class="buttons">
+
+    <button id="yes">SÍ 💖</button>
+
+    <button id="no">NO 🙃</button>
+
+  </div>
+
+  <script>
+
+    const yesBtn = document.getElementById("yes");
+
+    const noBtn = document.getElementById("no");
+
+    let yesScale = 1;
+
+    let noScale = 1;
+
+    noBtn.addEventListener("click", () => {
+
+      // El NO se encoge
+
+      noScale -= 0.15;
+
+      if (noScale < 0.3) noScale = 0.3;
+
+      noBtn.style.transform = `translate(-50%, -50%) scale(${noScale})`;
+
+      // El SÍ crece
+
+      yesScale += 0.2;
+
+      yesBtn.style.transform = `translate(-50%, -50%) scale(${yesScale})`;
+
+      // El NO se mueve a un sitio random
+
+      const x = Math.random() * 80 + 10;
+
+      const y = Math.random() * 70 + 10;
+
+      noBtn.style.left = x + "%";
+
+      noBtn.style.top = y + "%";
+
+    });
+
+    yesBtn.addEventListener("click", () => {
+
+      document.body.innerHTML = `
+
+        <h1>💘 SABÍA QUE DIRÍAS QUE SÍ 💘</h1>
+
+        <p style="color:white;font-size:22px">
+
+          Prepárate para una sorpresa ✨
+
+        </p>
+
+      `;
+
+    });
+
+  </script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
